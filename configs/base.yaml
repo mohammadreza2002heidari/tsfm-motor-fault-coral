@@ -1,0 +1,47 @@
+# Base configuration for Data-Efficient and Load-Invariant Motor Fault Diagnosis
+schema_path: "data/schema.json"
+
+seed: 42
+seeds: [42, 0, 1]
+deterministic: true
+
+dataset:
+  name: "cwru"                     # Options defined in data/schema.json: "cwru" | "pmsm"
+  source_domain: "0HP"             # CWRU: 0HP..3HP | PMSM: 1.0kW | 1.5kW
+  target_domain: "3HP"             # CWRU: 0HP..3HP | PMSM: 1.0kW | 1.5kW
+  label_fraction: 0.05             # 5% labeled source data for few-shot transfer
+  pmsm_test_size: 0.2
+
+preprocessing:
+  window_length: 512
+  use_time: true
+  use_fft: true
+  fft_target_length: 512
+  per_domain_standard_scaler: true
+
+backbone:
+  name: "mantisv2"                 # Frozen backbone: "mantisv2" | "moment"
+  frozen: true                     # Strictly frozen; zero trainable backbone parameters
+  mantisv2:
+    hf_id: "paris-noah/MantisV2"
+    return_transf_layer: 2
+    output_token: "combined"
+  moment:
+    hf_id: "AutonLab/MOMENT-1-small"
+    task_name: "embedding"
+    batch_size: 128
+
+alignment:
+  method: "coral"                  # Explicit closed-form CORAL between source & target
+  enabled: true
+  reg: 1.0
+  min_eigval: 1.0e-6
+
+classifier:
+  type: "logistic_regression"
+  max_iter: 1000
+  C: 1.0                           # TODO(verify-against-paper): confirm default C=1.0 if L2 strength is reported in manuscript
+  class_weight: null               # Set "balanced" for imbalanced 3-phase PMSM classes
+
+artifacts:
+  output_dir: "artifacts"

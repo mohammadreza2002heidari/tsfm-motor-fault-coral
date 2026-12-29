@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0.0",
+  "project": "Data-Efficient and Load-Invariant Motor Fault Diagnosis via Frozen Time-Series Foundation Models, Time-Frequency Fusion, and Correlation Alignment",
+  "datasets": {
+    "cwru": {
+      "source_package": "multivariate-cwru",
+      "subset": "12DriveEndFault",
+      "sampling_rate_hz": 12000,
+      "window_length": 512,
+      "num_channels": 1,
+      "raw_shape": ["N", 512, 1],
+      "canonical_shape": ["N", 1, 512],
+      "train_split": 0.8,
+      "split_seed": 42,
+      "normal_condition": true,
+      "num_classes": 14,
+      "loads": {
+        "0HP": "1797",
+        "1HP": "1772",
+        "2HP": "1750",
+        "3HP": "1730"
+      },
+      "classes": [
+        "0.007-Ball",
+        "0.007-InnerRace",
+        "0.007-OuterRace12",
+        "0.007-OuterRace3",
+        "0.007-OuterRace6",
+        "0.014-Ball",
+        "0.014-InnerRace",
+        "0.014-OuterRace6",
+        "0.021-Ball",
+        "0.021-InnerRace",
+        "0.021-OuterRace12",
+        "0.021-OuterRace3",
+        "0.021-OuterRace6",
+        "Normal"
+      ]
+    },
+    "pmsm": {
+      "source_hf_repo": "dydyd/current_vibration",
+      "file_format": "tdms",
+      "original_sampling_rate_hz": 100000,
+      "downsample_factor": 10,
+      "effective_sampling_rate_hz": 10000,
+      "window_length": 512,
+      "num_channels": 3,
+      "canonical_shape": ["N", 3, 512],
+      "max_windows_per_file": 150,
+      "num_classes": 3,
+      "motors": {
+        "1.0kW": "data/pmsm/1.0kW",
+        "1.5kW": "data/pmsm/1.5kW"
+      },
+      "classes": [
+        "Healthy",
+        "ITSC",
+        "Inter-coil"
+      ]
+    }
+  }
+}

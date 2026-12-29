@@ -17,8 +17,9 @@ env/
 .ipynb_checkpoints/
 */.ipynb_checkpoints/
 
-# Local raw datasets & motor recordings
-data/
+# Local raw datasets & motor recordings (keep data/schema.json tracked)
+data/*
+!data/schema.json
 datasets/
 *.mat
 *.tdms
