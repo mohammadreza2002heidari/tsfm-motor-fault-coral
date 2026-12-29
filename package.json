@@ -1,0 +1,12 @@
+{
+  "name": "motor-fd-companion-preview",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "build": "node --check server.mjs && python3 -m py_compile src/__init__.py src/utils.py src/train.py src/evaluate.py src/preprocessing/transforms.py src/preprocessing/datasets.py src/models/backbones.py src/models/coral.py src/models/classifier.py scripts/run_cwru.py scripts/run_pmsm.py scripts/make_figures.py",
+    "lint": "node --check server.mjs"
+  }
+}
